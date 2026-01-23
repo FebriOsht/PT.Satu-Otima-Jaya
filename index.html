@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PT. Satu Optima Jaya - Premium Semi Husked Coconut</title>
+    <title>CV. Satu Optima Jaya - Premium Husked Coconut</title>
     
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -20,7 +20,6 @@
             scroll-behavior: smooth;
         }
         .hero-bg {
-            /* MENGGUNAKAN GAMBAR LOKAL SESUAI PERMINTAAN: img/img1.jpeg */
             background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('img/img1.jpg');
             background-size: cover;
             background-position: center;
@@ -28,7 +27,6 @@
         .text-shadow {
             text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
         }
-        /* Hide scrollbar for gallery but allow functionality */
         .scrollbar-hide::-webkit-scrollbar {
             display: none;
         }
@@ -37,7 +35,6 @@
             scrollbar-width: none;
         }
 
-        /* --- TAMBAHAN CSS UNTUK ANIMASI --- */
         .animate-on-scroll {
             opacity: 0;
             transform: translateY(30px);
@@ -48,12 +45,22 @@
             transform: translateY(0);
         }
         
-        /* Hover effects enhancements */
         .hover-scale {
             transition: transform 0.3s ease;
         }
         .hover-scale:hover {
             transform: scale(1.02);
+        }
+
+        /* Language Toggle Style */
+        .lang-btn {
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .lang-btn.active {
+            color: #16a34a;
+            font-weight: bold;
+            border-bottom: 2px solid #16a34a;
         }
     </style>
 </head>
@@ -64,31 +71,46 @@
         <div class="container mx-auto px-6 py-4">
             <div class="flex justify-between items-center">
                 <!-- Logo -->
-                <a href="#" class="text-2xl font-bold text-green-700 flex items-center gap-2">
+                <a href="#" class="text-xl md:text-2xl font-bold text-green-700 flex items-center gap-2">
                     <i class="fa-solid fa-leaf"></i>
-                    PT. SATU OPTIMA JAYA
+                    <span>CV. SATU OPTIMA JAYA</span>
                 </a>
 
                 <!-- Desktop Menu -->
-                <div class="hidden md:flex space-x-8 items-center">
-                    <a href="#home" class="text-gray-600 hover:text-green-600 font-medium transition">Beranda</a>
-                    <a href="#about" class="text-gray-600 hover:text-green-600 font-medium transition">Tentang Kami</a>
-                    <a href="#product" class="text-gray-600 hover:text-green-600 font-medium transition">Produk</a>
-                    <a href="#contact" class="px-5 py-2 bg-green-600 text-white rounded-full hover:bg-green-700 transition shadow-lg hover:shadow-xl transform hover:-translate-y-0.5">Hubungi Kami</a>
+                <div class="hidden md:flex space-x-6 items-center">
+                    <a href="#home" data-i18n="navHome" class="text-gray-600 hover:text-green-600 font-medium transition">Home</a>
+                    <a href="#about" data-i18n="navAbout" class="text-gray-600 hover:text-green-600 font-medium transition">About Us</a>
+                    <a href="#product" data-i18n="navProduct" class="text-gray-600 hover:text-green-600 font-medium transition">Product</a>
+                    
+                    <!-- Language Switcher -->
+                    <div class="flex items-center border-l pl-6 space-x-2 text-sm">
+                        <span onclick="setLanguage('en')" id="lang-en" class="lang-btn active">EN</span>
+                        <span class="text-gray-300">|</span>
+                        <span onclick="setLanguage('id')" id="lang-id" class="lang-btn">ID</span>
+                    </div>
+
+                    <a href="#contact" data-i18n="navContact" class="px-5 py-2 bg-green-600 text-white rounded-full hover:bg-green-700 transition shadow-lg">Contact Us</a>
                 </div>
 
                 <!-- Mobile Menu Button -->
-                <button class="md:hidden text-gray-600 focus:outline-none" onclick="toggleMenu()">
-                    <i class="fa-solid fa-bars text-2xl"></i>
-                </button>
+                <div class="flex items-center gap-4 md:hidden">
+                    <div class="flex items-center space-x-2 text-xs mr-2">
+                        <span onclick="setLanguage('en')" id="mlang-en" class="lang-btn active">EN</span>
+                        <span class="text-gray-300">|</span>
+                        <span onclick="setLanguage('id')" id="mlang-id" class="lang-btn">ID</span>
+                    </div>
+                    <button class="text-gray-600 focus:outline-none" onclick="toggleMenu()">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
             </div>
             
             <!-- Mobile Menu Dropdown -->
             <div class="md:hidden hidden mt-4 pb-4 border-t pt-4" id="mobile-menu">
-                <a href="#home" class="block py-2 text-gray-600 hover:text-green-600">Beranda</a>
-                <a href="#about" class="block py-2 text-gray-600 hover:text-green-600">Tentang Kami</a>
-                <a href="#product" class="block py-2 text-gray-600 hover:text-green-600">Produk</a>
-                <a href="#contact" class="block py-2 text-green-600 font-bold">Hubungi Kami</a>
+                <a href="#home" data-i18n="navHome" class="block py-2 text-gray-600">Home</a>
+                <a href="#about" data-i18n="navAbout" class="block py-2 text-gray-600">About Us</a>
+                <a href="#product" data-i18n="navProduct" class="block py-2 text-gray-600">Product</a>
+                <a href="#contact" data-i18n="navContact" class="block py-2 text-green-600 font-bold">Contact Us</a>
             </div>
         </div>
     </nav>
@@ -96,11 +118,11 @@
     <!-- Hero Section -->
     <section id="home" class="hero-bg h-screen flex items-center justify-center text-center px-4 pt-16">
         <div class="max-w-4xl text-white animate-on-scroll">
-            <h1 class="text-4xl md:text-6xl font-bold mb-6 text-shadow">Kualitas Kelapa Indonesia Terbaik untuk Dunia</h1>
-            <p class="text-lg md:text-xl mb-8 text-gray-200">PT. Satu Optima Jaya hadir sebagai mitra terpercaya Anda dalam penyediaan Semi Husked Coconut berkualitas ekspor.</p>
+            <h1 class="text-4xl md:text-6xl font-bold mb-6 text-shadow" data-i18n="heroTitle">Best Indonesian Coconut Quality for the World</h1>
+            <p class="text-lg md:text-xl mb-8 text-gray-200" data-i18n="heroSub">CV. Satu Optima Jaya is your trusted partner in providing export-quality Husked Coconut.</p>
             <div class="flex flex-col md:flex-row gap-4 justify-center">
-                <a href="#product" class="px-8 py-3 bg-green-600 hover:bg-green-700 text-white rounded-full font-semibold transition transform hover:scale-105 shadow-lg">Lihat Produk</a>
-                <a href="https://wa.me/628117238827" target="_blank" class="px-8 py-3 bg-transparent border-2 border-white hover:bg-white hover:text-green-700 text-white rounded-full font-semibold transition shadow-lg">WhatsApp Kami</a>
+                <a href="#product" class="px-8 py-3 bg-green-600 hover:bg-green-700 text-white rounded-full font-semibold transition transform hover:scale-105 shadow-lg" data-i18n="btnProduct">View Products</a>
+                <a href="https://wa.me/628117238827" target="_blank" class="px-8 py-3 bg-transparent border-2 border-white hover:bg-white hover:text-green-700 text-white rounded-full font-semibold transition shadow-lg" data-i18n="btnWA">WhatsApp Us</a>
             </div>
         </div>
     </section>
@@ -110,34 +132,33 @@
         <div class="container mx-auto px-6">
             <div class="flex flex-col md:flex-row items-center gap-12 animate-on-scroll">
                 <div class="md:w-1/2 hover-scale">
-                    <!-- MENGGUNAKAN GAMBAR LOKAL SESUAI PERMINTAAN: img/img2.jpeg -->
-                    <img src="img/img2.jpeg" alt="Coconut Plantation" class="rounded-xl shadow-2xl w-full h-auto object-cover">
+                    <img src="img/img2.jpeg" alt="Coconut Plantation" class="rounded-xl shadow-2xl w-full h-[400px] object-cover">
                 </div>
                 <div class="md:w-1/2">
-                    <h4 class="text-green-600 font-bold uppercase mb-2 tracking-wider">Tentang Perusahaan</h4>
-                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-6">PT. Satu Optima Jaya</h2>
-                    <p class="text-gray-600 leading-relaxed mb-6">
-                        Kami adalah perusahaan eksportir yang berdedikasi untuk menyediakan komoditas pertanian terbaik dari Indonesia ke pasar global. Fokus utama kami adalah memastikan setiap butir kelapa yang kami kirim telah melalui proses seleksi ketat untuk memenuhi standar internasional.
+                    <h4 class="text-green-600 font-bold uppercase mb-2 tracking-wider" data-i18n="aboutLabel">Company Profile</h4>
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-6">CV. Satu Optima Jaya</h2>
+                    <p class="text-gray-600 leading-relaxed mb-6" data-i18n="aboutP1">
+                        We are an exporter dedicated to providing the best agricultural commodities from Indonesia to the global market. Our main focus is ensuring every coconut we ship has passed a strict selection process to meet international standards.
                     </p>
-                    <p class="text-gray-600 leading-relaxed mb-6">
-                        Dengan jaringan petani lokal yang kuat dan sistem kontrol kualitas yang terpadu, PT. Satu Optima Jaya siap menjadi mitra jangka panjang bisnis Anda dalam penyediaan kelapa semi-husked segar.
+                    <p class="text-gray-600 leading-relaxed mb-6" data-i18n="aboutP2">
+                        With a strong network of local farmers and an integrated quality control system, CV. Satu Optima Jaya is ready to be your long-term business partner in the supply of fresh husked coconuts.
                     </p>
                     <div class="grid grid-cols-2 gap-4 mt-8">
                         <div class="flex items-center gap-3">
                             <i class="fa-solid fa-check-circle text-green-500 text-xl"></i>
-                            <span class="font-medium">Kualitas Premium</span>
+                            <span class="font-medium" data-i18n="feat1">Premium Quality</span>
                         </div>
                         <div class="flex items-center gap-3">
                             <i class="fa-solid fa-handshake text-green-500 text-xl"></i>
-                            <span class="font-medium">Terpercaya</span>
+                            <span class="font-medium" data-i18n="feat2">Trustworthy</span>
                         </div>
                         <div class="flex items-center gap-3">
                             <i class="fa-solid fa-globe text-green-500 text-xl"></i>
-                            <span class="font-medium">Jangkauan Global</span>
+                            <span class="font-medium" data-i18n="feat3">Global Reach</span>
                         </div>
                         <div class="flex items-center gap-3">
                             <i class="fa-solid fa-seedling text-green-500 text-xl"></i>
-                            <span class="font-medium">Sumber Alami</span>
+                            <span class="font-medium" data-i18n="feat4">Natural Source</span>
                         </div>
                     </div>
                 </div>
@@ -149,135 +170,71 @@
     <section id="product" class="py-20 bg-gray-50">
         <div class="container mx-auto px-6">
             <div class="text-center mb-16 animate-on-scroll">
-                <h4 class="text-green-600 font-bold uppercase mb-2 tracking-wider">Produk Unggulan</h4>
-                <h2 class="text-3xl md:text-4xl font-bold text-gray-800">Semi Husked Coconut</h2>
+                <h4 class="text-green-600 font-bold uppercase mb-2 tracking-wider" data-i18n="prodLabel">Our Top Product</h4>
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800" data-i18n="prodTitle">Husked Coconut</h2>
                 <div class="w-24 h-1 bg-green-500 mx-auto mt-4 rounded"></div>
             </div>
 
-            <div class="bg-white rounded-2xl shadow-xl overflow-hidden animate-on-scroll hover-scale">
+            <div class="bg-white rounded-2xl shadow-xl overflow-hidden animate-on-scroll">
                 <div class="flex flex-col lg:flex-row">
-                    <!-- Product Video Gallery (Modified as requested) -->
+                    <!-- Video Slider -->
                     <div class="lg:w-1/2 bg-gray-100 p-8 flex flex-col gap-4 relative">
-                        <!-- Main Video Container -->
-                        <!-- UBAH DISINI: aspect-[9/16] untuk mode berdiri, max-w-sm agar ukurannya pas seperti HP -->
                         <div class="relative w-full max-w-sm mx-auto aspect-[9/16] bg-black rounded-lg shadow-md overflow-hidden group">
-                            <!-- Slider Wrapper -->
                             <div id="slider" class="flex transition-transform duration-500 ease-out h-full">
-                                <!-- Videos generated via simple loop structure -->
-                                <div class="min-w-full h-full flex items-center justify-center bg-black">
-                                    <video src="vid/vid1.mp4" controls class="w-full h-full object-cover"></video>
-                                </div>
-                                <div class="min-w-full h-full flex items-center justify-center bg-black">
-                                    <video src="vid/vid2.mp4" controls class="w-full h-full object-cover"></video>
-                                </div>
-                                <div class="min-w-full h-full flex items-center justify-center bg-black">
-                                    <video src="vid/vid3.mp4" controls class="w-full h-full object-cover"></video>
-                                </div>
-                                <div class="min-w-full h-full flex items-center justify-center bg-black">
-                                    <video src="vid/vid4.mp4" controls class="w-full h-full object-cover"></video>
-                                </div>
-                                <div class="min-w-full h-full flex items-center justify-center bg-black">
-                                    <video src="vid/vid5.mp4" controls class="w-full h-full object-cover"></video>
-                                </div>
-                                <div class="min-w-full h-full flex items-center justify-center bg-black">
-                                    <video src="vid/vid6.mp4" controls class="w-full h-full object-cover"></video>
-                                </div>
-                                <div class="min-w-full h-full flex items-center justify-center bg-black">
-                                    <video src="vid/vid7.mp4" controls class="w-full h-full object-cover"></video>
-                                </div>
-                                <div class="min-w-full h-full flex items-center justify-center bg-black">
-                                    <video src="vid/vid8.mp4" controls class="w-full h-full object-cover"></video>
-                                </div>
-                                <div class="min-w-full h-full flex items-center justify-center bg-black">
-                                    <video src="vid/vid9.mp4" controls class="w-full h-full object-cover"></video>
-                                </div>
-                                <div class="min-w-full h-full flex items-center justify-center bg-black">
-                                    <video src="vid/vid10.mp4" controls class="w-full h-full object-cover"></video>
-                                </div>
-                                <div class="min-w-full h-full flex items-center justify-center bg-black">
-                                    <video src="vid/vid11.mp4" controls class="w-full h-full object-cover"></video>
-                                </div>
-                                <div class="min-w-full h-full flex items-center justify-center bg-black">
-                                    <video src="vid/vid12.mp4" controls class="w-full h-full object-cover"></video>
-                                </div>
-                                <div class="min-w-full h-full flex items-center justify-center bg-black">
-                                    <video src="vid/vid13.mp4" controls class="w-full h-full object-cover"></video>
-                                </div>
-                                <div class="min-w-full h-full flex items-center justify-center bg-black">
-                                    <video src="vid/vid14.mp4" controls class="w-full h-full object-cover"></video>
-                                </div>
-                                <div class="min-w-full h-full flex items-center justify-center bg-black">
-                                    <video src="vid/vid15.mp4" controls class="w-full h-full object-cover"></video>
-                                </div>
-                                <div class="min-w-full h-full flex items-center justify-center bg-black">
-                                    <video src="vid/vid16.mp4" controls class="w-full h-full object-cover"></video>
-                                </div>
+                                <!-- 16 Videos as requested -->
+                                <div class="min-w-full h-full flex items-center justify-center bg-black"><video src="vid/vid1.mp4" controls class="w-full h-full object-cover"></video></div>
+                                <div class="min-w-full h-full flex items-center justify-center bg-black"><video src="vid/vid2.mp4" controls class="w-full h-full object-cover"></video></div>
+                                <div class="min-w-full h-full flex items-center justify-center bg-black"><video src="vid/vid3.mp4" controls class="w-full h-full object-cover"></video></div>
+                                <div class="min-w-full h-full flex items-center justify-center bg-black"><video src="vid/vid4.mp4" controls class="w-full h-full object-cover"></video></div>
+                                <div class="min-w-full h-full flex items-center justify-center bg-black"><video src="vid/vid5.mp4" controls class="w-full h-full object-cover"></video></div>
+                                <div class="min-w-full h-full flex items-center justify-center bg-black"><video src="vid/vid6.mp4" controls class="w-full h-full object-cover"></video></div>
+                                <div class="min-w-full h-full flex items-center justify-center bg-black"><video src="vid/vid7.mp4" controls class="w-full h-full object-cover"></video></div>
+                                <div class="min-w-full h-full flex items-center justify-center bg-black"><video src="vid/vid8.mp4" controls class="w-full h-full object-cover"></video></div>
+                                <div class="min-w-full h-full flex items-center justify-center bg-black"><video src="vid/vid9.mp4" controls class="w-full h-full object-cover"></video></div>
+                                <div class="min-w-full h-full flex items-center justify-center bg-black"><video src="vid/vid10.mp4" controls class="w-full h-full object-cover"></video></div>
+                                <div class="min-w-full h-full flex items-center justify-center bg-black"><video src="vid/vid11.mp4" controls class="w-full h-full object-cover"></video></div>
+                                <div class="min-w-full h-full flex items-center justify-center bg-black"><video src="vid/vid12.mp4" controls class="w-full h-full object-cover"></video></div>
+                                <div class="min-w-full h-full flex items-center justify-center bg-black"><video src="vid/vid13.mp4" controls class="w-full h-full object-cover"></video></div>
+                                <div class="min-w-full h-full flex items-center justify-center bg-black"><video src="vid/vid14.mp4" controls class="w-full h-full object-cover"></video></div>
+                                <div class="min-w-full h-full flex items-center justify-center bg-black"><video src="vid/vid15.mp4" controls class="w-full h-full object-cover"></video></div>
+                                <div class="min-w-full h-full flex items-center justify-center bg-black"><video src="vid/vid16.mp4" controls class="w-full h-full object-cover"></video></div>
                             </div>
                             
-                            <!-- Prev Button -->
-                            <button onclick="moveSlide(-1)" class="absolute left-2 top-1/2 -translate-y-1/2 bg-white/50 hover:bg-white text-gray-800 p-2 rounded-full shadow-lg transition z-10">
-                                <i class="fa-solid fa-chevron-left text-xl"></i>
+                            <button onclick="moveSlide(-1)" class="absolute left-2 top-1/2 -translate-y-1/2 bg-white/50 hover:bg-white p-2 rounded-full z-10">
+                                <i class="fa-solid fa-chevron-left"></i>
                             </button>
-                            <!-- Next Button -->
-                            <button onclick="moveSlide(1)" class="absolute right-2 top-1/2 -translate-y-1/2 bg-white/50 hover:bg-white text-gray-800 p-2 rounded-full shadow-lg transition z-10">
-                                <i class="fa-solid fa-chevron-right text-xl"></i>
+                            <button onclick="moveSlide(1)" class="absolute right-2 top-1/2 -translate-y-1/2 bg-white/50 hover:bg-white p-2 rounded-full z-10">
+                                <i class="fa-solid fa-chevron-right"></i>
                             </button>
-
-                            <!-- Slide Counter -->
                             <div class="absolute bottom-2 right-2 bg-black/60 text-white px-2 py-1 rounded text-xs">
                                 <span id="current-slide">1</span> / 16
                             </div>
                         </div>
-                        
-                        <p class="text-center text-sm text-gray-500 font-medium">
-                            <i class="fa-solid fa-film text-green-600 mr-1"></i> 
-                            Galeri Video Produk (Geser untuk melihat kegiatan kami)
+                        <p class="text-center text-sm text-gray-500 font-medium" data-i18n="videoCaption">
+                            Product Video Gallery (Swipe to see our activities)
                         </p>
                     </div>
 
                     <!-- Product Specs -->
                     <div class="lg:w-1/2 p-8 lg:p-12">
-                        <h3 class="text-2xl font-bold mb-4 text-gray-800">Deskripsi Produk</h3>
-                        <p class="text-gray-600 mb-8 leading-relaxed">
-                            Kelapa Semi Kupas (Semi Husked Coconut) kami dipanen dari perkebunan terbaik di Indonesia. Kelapa jenis ini sangat ideal untuk kebutuhan industri maupun konsumsi segar karena daya tahannya yang kuat selama pengiriman jarak jauh. Kami menjamin kesegaran, ketebalan daging kelapa, dan kandungan air yang optimal. Serabut dibiarkan sebagian di sekitar "mata" kelapa untuk melindungi titik sensitif buah dari pembusukan.
+                        <h3 class="text-2xl font-bold mb-4 text-gray-800" data-i18n="prodDescTitle">Product Description</h3>
+                        <p class="text-gray-600 mb-8 leading-relaxed" data-i18n="prodDescText">
+                            Our Husked Coconuts are harvested from the best plantations in Indonesia. This type of coconut is ideal for industrial needs as well as fresh consumption because of its strong durability during long-distance shipping. We guarantee freshness, optimal meat thickness, and water content.
                         </p>
 
-                        <h3 class="text-xl font-bold mb-4 text-gray-800 border-b pb-2">Spesifikasi Teknis</h3>
+                        <h3 class="text-xl font-bold mb-4 text-gray-800 border-b pb-2" data-i18n="specTitle">Technical Specifications</h3>
                         <div class="overflow-x-auto">
                             <table class="w-full text-left text-gray-600">
-                                <tbody>
-                                    <tr class="border-b">
-                                        <td class="py-3 font-semibold text-green-700">Varietas</td>
-                                        <td class="py-3">Kelapa Tua Segar (Mature Coconut)</td>
-                                    </tr>
-                                    <tr class="border-b">
-                                        <td class="py-3 font-semibold text-green-700">Berat</td>
-                                        <td class="py-3">0.8 kg - 1.2 kg per butir (sesuai permintaan)</td>
-                                    </tr>
-                                    <tr class="border-b">
-                                        <td class="py-3 font-semibold text-green-700">Warna</td>
-                                        <td class="py-3">Coklat Cerah (Alami)</td>
-                                    </tr>
-                                    <tr class="border-b">
-                                        <td class="py-3 font-semibold text-green-700">Ukuran</td>
-                                        <td class="py-3">Lingkar 40cm - 45cm</td>
-                                    </tr>
-                                    <tr class="border-b">
-                                        <td class="py-3 font-semibold text-green-700">Kemasan</td>
-                                        <td class="py-3">Mesh Bag (Karung Jaring) @ 20-25 butir</td>
-                                    </tr>
-                                    <tr>
-                                        <td class="py-3 font-semibold text-green-700">Asal</td>
-                                        <td class="py-3">Indonesia</td>
-                                    </tr>
+                                <tbody id="spec-table">
+                                    <!-- Specs handled by JS for easy translation -->
                                 </tbody>
                             </table>
                         </div>
 
                         <div class="mt-8">
-                            <a href="https://wa.me/628117238827?text=Halo%20PT%20Satu%20Optima%20Jaya,%20saya%20tertarik%20dengan%20produk%20Semi%20Husked%20Coconut." target="_blank" class="inline-flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-8 rounded-full transition shadow-lg animate-pulse hover:shadow-2xl transform hover:-translate-y-1">
+                            <a href="https://wa.me/628117238827" target="_blank" class="inline-flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-8 rounded-full transition shadow-lg animate-pulse" data-i18n="btnQuote">
                                 <i class="fa-brands fa-whatsapp text-xl"></i>
-                                Minta Penawaran Harga
+                                Get a Quote
                             </a>
                         </div>
                     </div>
@@ -289,50 +246,41 @@
     <!-- Why Choose Us -->
     <section class="py-20 bg-green-900 text-white">
         <div class="container mx-auto px-6 text-center animate-on-scroll">
-            <h2 class="text-3xl font-bold mb-12">Mengapa Memilih Kami?</h2>
+            <h2 class="text-3xl font-bold mb-12" data-i18n="whyTitle">Why Choose Us?</h2>
             <div class="grid md:grid-cols-3 gap-8">
-                <div class="p-6 border border-green-700 rounded-xl bg-green-800 hover:bg-green-700 transition transform hover:-translate-y-2 hover:shadow-xl duration-300">
-                    <div class="w-16 h-16 bg-white text-green-800 rounded-full flex items-center justify-center text-3xl mx-auto mb-6 shadow-md">
-                        <i class="fa-solid fa-award"></i>
-                    </div>
-                    <h3 class="text-xl font-bold mb-4">Quality Control Ketat</h3>
-                    <p class="text-gray-300">Setiap butir kelapa diperiksa secara manual untuk memastikan tidak ada keretakan atau cacat.</p>
+                <div class="p-6 border border-green-700 rounded-xl bg-green-800 hover:scale-105 transition duration-300">
+                    <div class="w-16 h-16 bg-white text-green-800 rounded-full flex items-center justify-center text-3xl mx-auto mb-6 shadow-md"><i class="fa-solid fa-award"></i></div>
+                    <h3 class="text-xl font-bold mb-4" data-i18n="why1Title">Strict Quality Control</h3>
+                    <p class="text-gray-300" data-i18n="why1Desc">Every coconut is manually inspected to ensure no cracks or defects.</p>
                 </div>
-                <div class="p-6 border border-green-700 rounded-xl bg-green-800 hover:bg-green-700 transition transform hover:-translate-y-2 hover:shadow-xl duration-300">
-                    <div class="w-16 h-16 bg-white text-green-800 rounded-full flex items-center justify-center text-3xl mx-auto mb-6 shadow-md">
-                        <i class="fa-solid fa-truck-fast"></i>
-                    </div>
-                    <h3 class="text-xl font-bold mb-4">Pengiriman Tepat Waktu</h3>
-                    <p class="text-gray-300">Kami bekerja sama dengan logistik terpercaya untuk memastikan barang sampai tepat waktu.</p>
+                <div class="p-6 border border-green-700 rounded-xl bg-green-800 hover:scale-105 transition duration-300">
+                    <div class="w-16 h-16 bg-white text-green-800 rounded-full flex items-center justify-center text-3xl mx-auto mb-6 shadow-md"><i class="fa-solid fa-truck-fast"></i></div>
+                    <h3 class="text-xl font-bold mb-4" data-i18n="why2Title">On-Time Delivery</h3>
+                    <p class="text-gray-300" data-i18n="why2Desc">We work with trusted logistics to ensure goods arrive on time.</p>
                 </div>
-                <div class="p-6 border border-green-700 rounded-xl bg-green-800 hover:bg-green-700 transition transform hover:-translate-y-2 hover:shadow-xl duration-300">
-                    <div class="w-16 h-16 bg-white text-green-800 rounded-full flex items-center justify-center text-3xl mx-auto mb-6 shadow-md">
-                        <i class="fa-solid fa-tags"></i>
-                    </div>
-                    <h3 class="text-xl font-bold mb-4">Harga Kompetitif</h3>
-                    <p class="text-gray-300">Dapatkan penawaran terbaik langsung dari sumbernya tanpa perantara yang tidak perlu.</p>
+                <div class="p-6 border border-green-700 rounded-xl bg-green-800 hover:scale-105 transition duration-300">
+                    <div class="w-16 h-16 bg-white text-green-800 rounded-full flex items-center justify-center text-3xl mx-auto mb-6 shadow-md"><i class="fa-solid fa-tags"></i></div>
+                    <h3 class="text-xl font-bold mb-4" data-i18n="why3Title">Competitive Price</h3>
+                    <p class="text-gray-300" data-i18n="why3Desc">Get the best offer directly from the source without unnecessary middlemen.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Footer / Contact -->
+    <!-- Footer -->
     <footer id="contact" class="bg-gray-900 text-white pt-20 pb-10">
         <div class="container mx-auto px-6">
             <div class="grid md:grid-cols-3 gap-12 mb-12 animate-on-scroll">
-                <!-- Company Info -->
                 <div>
                     <h3 class="text-2xl font-bold mb-6 flex items-center gap-2">
-                        <i class="fa-solid fa-leaf text-green-500"></i> PT. SATU OPTIMA JAYA
+                        <i class="fa-solid fa-leaf text-green-500"></i> CV. SATU OPTIMA JAYA
                     </h3>
-                    <p class="text-gray-400 mb-6">
-                        Eksportir terpercaya komoditas kelapa Indonesia. Memberikan kualitas terbaik untuk pasar global dengan integritas dan profesionalisme.
+                    <p class="text-gray-400 mb-6" data-i18n="footerAbout">
+                        Trusted exporter of Indonesian coconut commodities. Providing the best quality for the global market with integrity and professionalism.
                     </p>
                 </div>
-
-                <!-- Contact Details -->
                 <div>
-                    <h3 class="text-xl font-bold mb-6 border-b border-gray-700 pb-2 inline-block">Hubungi Kami</h3>
+                    <h3 class="text-xl font-bold mb-6 border-b border-gray-700 pb-2 inline-block" data-i18n="footerContact">Contact Us</h3>
                     <ul class="space-y-4">
                         <li class="flex items-start gap-3">
                             <i class="fa-solid fa-envelope mt-1 text-green-500"></i>
@@ -348,102 +296,185 @@
                         </li>
                     </ul>
                 </div>
-
-                <!-- Social Media -->
                 <div>
-                    <h3 class="text-xl font-bold mb-6 border-b border-gray-700 pb-2 inline-block">Ikuti Kami</h3>
-                    <p class="text-gray-400 mb-4">Dapatkan update terbaru tentang kegiatan ekspor kami.</p>
+                    <h3 class="text-xl font-bold mb-6 border-b border-gray-700 pb-2 inline-block" data-i18n="footerSocial">Follow Us</h3>
                     <div class="flex space-x-4">
-                        <a href="https://www.facebook.com/search/top?q=Yoga%20herianto" target="_blank" class="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center hover:bg-blue-700 transition hover:scale-110" title="Facebook Yoga Herianto">
-                            <i class="fa-brands fa-facebook-f"></i>
-                        </a>
-                        <a href="https://www.instagram.com/halo.ekspor/" target="_blank" class="w-10 h-10 rounded-full bg-pink-600 flex items-center justify-center hover:bg-pink-700 transition hover:scale-110" title="Instagram Halo Ekspor">
-                            <i class="fa-brands fa-instagram"></i>
-                        </a>
-                        <a href="https://www.youtube.com/@yogaleha2020" target="_blank" class="w-10 h-10 rounded-full bg-red-600 flex items-center justify-center hover:bg-red-700 transition hover:scale-110" title="Youtube Yogaleha2020">
-                            <i class="fa-brands fa-youtube"></i>
-                        </a>
+                        <a href="https://www.facebook.com/search/top?q=Yoga%20herianto" target="_blank" class="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center hover:scale-110 transition"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/halo.ekspor/" target="_blank" class="w-10 h-10 rounded-full bg-pink-600 flex items-center justify-center hover:scale-110 transition"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://www.youtube.com/@yogaleha2020" target="_blank" class="w-10 h-10 rounded-full bg-red-600 flex items-center justify-center hover:scale-110 transition"><i class="fa-brands fa-youtube"></i></a>
                     </div>
                 </div>
             </div>
-
             <div class="border-t border-gray-800 pt-8 text-center text-gray-500 text-sm">
-                <p>&copy; 2026 PT. Satu Optima Jaya. All Rights Reserved.</p>
+                <p>&copy; 2026 CV. Satu Optima Jaya. All Rights Reserved.</p>
             </div>
         </div>
     </footer>
 
-    <!-- Scripts -->
     <script>
-        function toggleMenu() {
-            const menu = document.getElementById('mobile-menu');
-            if (menu.classList.contains('hidden')) {
-                menu.classList.remove('hidden');
-            } else {
-                menu.classList.add('hidden');
+        // Language Translations
+        const translations = {
+            en: {
+                navHome: "Home",
+                navAbout: "About Us",
+                navProduct: "Product",
+                navContact: "Contact Us",
+                heroTitle: "Best Indonesian Coconut Quality for the World",
+                heroSub: "CV. Satu Optima Jaya is your trusted partner in providing export-quality Husked Coconut.",
+                btnProduct: "View Products",
+                btnWA: "WhatsApp Us",
+                aboutLabel: "Company Profile",
+                aboutP1: "We are an exporter dedicated to providing the best agricultural commodities from Indonesia to the global market. Our main focus is ensuring every coconut we ship has passed a strict selection process to meet international standards.",
+                aboutP2: "With a strong network of local farmers and an integrated quality control system, CV. Satu Optima Jaya is ready to be your long-term business partner in the supply of fresh husked coconuts.",
+                feat1: "Premium Quality",
+                feat2: "Trustworthy",
+                feat3: "Global Reach",
+                feat4: "Natural Source",
+                prodLabel: "Our Top Product",
+                prodTitle: "Husked Coconut",
+                videoCaption: "Product Video Gallery (Swipe to see our activities)",
+                prodDescTitle: "Product Description",
+                prodDescText: "Our Husked Coconuts are harvested from the best plantations in Indonesia. This type of coconut is ideal for industrial needs as well as fresh consumption because of its strong durability during long-distance shipping. We guarantee freshness, optimal meat thickness, and water content.",
+                specTitle: "Technical Specifications",
+                btnQuote: "Get a Quote",
+                whyTitle: "Why Choose Us?",
+                why1Title: "Strict Quality Control",
+                why1Desc: "Every coconut is manually inspected to ensure no cracks or defects.",
+                why2Title: "On-Time Delivery",
+                why2Desc: "We work with trusted logistics to ensure goods arrive on time.",
+                why3Title: "Competitive Price",
+                why3Desc: "Get the best offer directly from the source without unnecessary middlemen.",
+                footerAbout: "Trusted exporter of Indonesian coconut commodities. Providing the best quality for the global market with integrity and professionalism.",
+                footerContact: "Contact Us",
+                footerSocial: "Follow Us",
+                specs: [
+                    ["Variety", "Mature Coconut"],
+                    ["Weight", "0.8 kg - 1.2 kg per nut"],
+                    ["Color", "Natural Brown"],
+                    ["Size", "Circumference 40cm - 45cm"],
+                    ["Packaging", "Mesh Bag @ 20-25 nuts"],
+                    ["Origin", "Indonesia"]
+                ]
+            },
+            id: {
+                navHome: "Beranda",
+                navAbout: "Tentang Kami",
+                navProduct: "Produk",
+                navContact: "Hubungi Kami",
+                heroTitle: "Kualitas Kelapa Indonesia Terbaik untuk Dunia",
+                heroSub: "CV. Satu Optima Jaya hadir sebagai mitra terpercaya Anda dalam penyediaan Husked Coconut berkualitas ekspor.",
+                btnProduct: "Lihat Produk",
+                btnWA: "WhatsApp Kami",
+                aboutLabel: "Profil Perusahaan",
+                aboutP1: "Kami adalah eksportir yang berdedikasi untuk menyediakan komoditas pertanian terbaik dari Indonesia ke pasar global. Fokus utama kami adalah memastikan setiap butir kelapa yang kami kirim telah melalui proses seleksi ketat untuk memenuhi standar internasional.",
+                aboutP2: "Dengan jaringan petani lokal yang kuat dan sistem kontrol kualitas yang terpadu, CV. Satu Optima Jaya siap menjadi mitra jangka panjang bisnis Anda dalam penyediaan kelapa kupas segar.",
+                feat1: "Kualitas Premium",
+                feat2: "Terpercaya",
+                feat3: "Jangkauan Global",
+                feat4: "Sumber Alami",
+                prodLabel: "Produk Unggulan",
+                prodTitle: "Kelapa Kupas",
+                videoCaption: "Galeri Video Produk (Geser untuk melihat kegiatan kami)",
+                prodDescTitle: "Deskripsi Produk",
+                prodDescText: "Kelapa Kupas (Husked Coconut) kami dipanen dari perkebunan terbaik di Indonesia. Kelapa jenis ini sangat ideal untuk kebutuhan industri maupun konsumsi segar karena daya tahannya yang kuat selama pengiriman jarak jauh. Kami menjamin kesegaran, ketebalan daging kelapa, dan kandungan air yang optimal.",
+                specTitle: "Spesifikasi Teknis",
+                btnQuote: "Minta Penawaran Harga",
+                whyTitle: "Mengapa Memilih Kami?",
+                why1Title: "QC yang Ketat",
+                why1Desc: "Setiap butir kelapa diperiksa secara manual untuk memastikan tidak ada keretakan atau cacat.",
+                why2Title: "Tepat Waktu",
+                why2Desc: "Kami bekerja dengan logistik terpercaya untuk memastikan barang sampai tepat waktu.",
+                why3Title: "Harga Kompetitif",
+                why3Desc: "Dapatkan penawaran terbaik langsung dari sumbernya tanpa perantara.",
+                footerAbout: "Eksportir terpercaya komoditas kelapa Indonesia. Memberikan kualitas terbaik untuk pasar global dengan integritas dan profesionalisme.",
+                footerContact: "Hubungi Kami",
+                footerSocial: "Ikuti Kami",
+                specs: [
+                    ["Varietas", "Kelapa Tua Segar"],
+                    ["Berat", "0.8 kg - 1.2 kg per butir"],
+                    ["Warna", "Coklat Alami"],
+                    ["Ukuran", "Lingkar 40cm - 45cm"],
+                    ["Kemasan", "Mesh Bag @ 20-25 butir"],
+                    ["Asal", "Indonesia"]
+                ]
             }
+        };
+
+        let currentLang = 'en';
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            
+            // Update Text
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang][key]) {
+                    el.innerText = translations[lang][key];
+                }
+            });
+
+            // Update Specs Table
+            const specTable = document.getElementById('spec-table');
+            specTable.innerHTML = translations[lang].specs.map(spec => `
+                <tr class="border-b">
+                    <td class="py-3 font-semibold text-green-700">${spec[0]}</td>
+                    <td class="py-3">${spec[1]}</td>
+                </tr>
+            `).join('');
+
+            // Update UI Active State
+            document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(`lang-${lang}`).classList.add('active');
+            document.getElementById(`mlang-${lang}`).classList.add('active');
+            
+            // Close mobile menu if open
+            document.getElementById('mobile-menu').classList.add('hidden');
         }
 
-        // Change navbar style on scroll
+        // Initialize with default English
+        window.onload = () => {
+            setLanguage('en');
+        };
+
+        // UI Helpers
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
         window.addEventListener('scroll', function() {
             const navbar = document.getElementById('navbar');
-            if (window.scrollY > 50) {
-                navbar.classList.add('bg-white/95', 'backdrop-blur-sm');
-            } else {
-                navbar.classList.remove('bg-white/95', 'backdrop-blur-sm');
-            }
+            if (window.scrollY > 50) navbar.classList.add('bg-white/95', 'backdrop-blur-sm');
+            else navbar.classList.remove('bg-white/95', 'backdrop-blur-sm');
         });
 
-        // --- Video Slider Logic ---
+        // Video Slider Logic
         let slideIndex = 0;
-        // SAYA UBAH DARI 14 JADI 16 DISINI:
         const totalSlides = 16; 
         
         function moveSlide(direction) {
             const slider = document.getElementById('slider');
             const counter = document.getElementById('current-slide');
-            
-            // Stop current video if playing
             const videos = slider.getElementsByTagName('video');
-            if(videos[slideIndex]) {
-                videos[slideIndex].pause();
-            }
+            
+            if(videos[slideIndex]) videos[slideIndex].pause();
 
             slideIndex += direction;
+            if (slideIndex < 0) slideIndex = totalSlides - 1;
+            else if (slideIndex >= totalSlides) slideIndex = 0;
 
-            // Loop logic
-            if (slideIndex < 0) {
-                slideIndex = totalSlides - 1;
-            } else if (slideIndex >= totalSlides) {
-                slideIndex = 0;
-            }
-
-            // Move slider
             slider.style.transform = `translateX(-${slideIndex * 100}%)`;
-            
-            // Update counter
             counter.innerText = slideIndex + 1;
         }
 
-        // --- Animation Observer Logic ---
-        // Script ini akan mendeteksi ketika elemen muncul di layar, lalu menambahkan class 'is-visible' untuk memicu animasi
-        const observerOptions = {
-            threshold: 0.1 // Animasi mulai saat 10% elemen terlihat
-        };
-
+        // Intersection Observer for animations
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('is-visible');
-                    // Opsional: Hentikan observasi setelah animasi berjalan sekali agar tidak berulang
-                    // observer.unobserve(entry.target); 
-                }
+                if (entry.isIntersecting) entry.target.classList.add('is-visible');
             });
-        }, observerOptions);
+        }, { threshold: 0.1 });
 
-        document.querySelectorAll('.animate-on-scroll').forEach((el) => {
-            observer.observe(el);
-        });
+        document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
     </script>
 </body>
 </html>
